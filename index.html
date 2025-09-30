@@ -9,10 +9,26 @@
   <body>
     <div id="simulation-container">
       <div id="world-view">
-        <div id="world-grid"></div>
+        <div id="universe">
+           <div id="zoom-container">
+             <div id="world-sphere-container">
+                <div id="world-sphere">
+                    <!-- Tiles will be dynamically inserted here -->
+                </div>
+             </div>
+           </div>
+           <div class="distant-sphere" id="ds1"></div>
+           <div class="distant-sphere" id="ds2"></div>
+           <div class="distant-sphere" id="ds3"></div>
+        </div>
+        <div class="sphere-background"></div>
         <div id="world-info">
-          <p>World Turn: 0 (Spring)</p>
-          <p>Click an agent to inspect.</p>
+           <div id="sim-controls">
+              <button id="play-pause-btn">Play</button>
+              <p>Turn: <span id="turn-counter">0</span></p>
+              <p>Population: <span id="population-counter">0</span></p>
+           </div>
+          <p>Click an agent to inspect. Use scroll wheel to zoom.</p>
         </div>
       </div>
       <div id="agent-inspector" class="collapsed">
@@ -22,6 +38,10 @@
           <div class="inspector-section" id="agent-stats">
              <p><strong>Fitness:</strong> <span id="stat-fitness">N/A</span></p>
              <p><strong>Life Points:</strong> <span id="stat-lp">N/A</span></p>
+             <p><strong>Age:</strong> <span id="stat-age">N/A</span></p>
+             <p><strong>Fertile:</strong> <span id="stat-fertile">N/A</span></p>
+             <p><strong>Children:</strong> <span id="stat-children">N/A</span></p>
+             <p><strong>Social Status:</strong> <span id="stat-status">N/A</span></p>
           </div>
 
           <div class="inspector-section">
@@ -48,7 +68,11 @@
           <div class="inspector-section">
             <h3>Data Outputs</h3>
             <div class="tab-buttons">
-              <button class="tab-button active" data-tab="data-strings">Data Strings</button>
+              <button class="tab-button active" data-tab="tile-interaction">Tile Interaction</button>
+              <button class="tab-button" data-tab="agent-memory">Memory</button>
+              <button class="tab-button" data-tab="heritage-viz">Heritage</button>
+              <button class="tab-button" data-tab="economy-viz">Economy</button>
+              <button class="tab-button" data-tab="data-strings">Data Strings</button>
               <button class="tab-button" data-tab="crossing-analysis">Crossing Analysis</button>
               <button class="tab-button" data-tab="connection-analysis">Connection Analysis</button>
               <button class="tab-button" data-tab="area-analysis">Area Analysis</button>
@@ -56,7 +80,19 @@
               <button class="tab-button" data-tab="object-volumes">Object Volumes</button>
               <button class="tab-button" data-tab="permuted-connections">Permuted Connections</button>
             </div>
-            <div class="tab-content active" id="data-strings">
+            <div class="tab-content active" id="tile-interaction">
+              <!-- Tile interaction analysis will be injected here -->
+            </div>
+            <div class="tab-content" id="agent-memory">
+              <!-- Agent memory log will be injected here -->
+            </div>
+            <div class="tab-content" id="heritage-viz">
+               <canvas id="heritage-chart"></canvas>
+            </div>
+            <div class="tab-content" id="economy-viz">
+               <canvas id="economy-chart"></canvas>
+            </div>
+            <div class="tab-content" id="data-strings">
               <!-- Data strings will be injected here -->
             </div>
             <div class="tab-content" id="crossing-analysis">
