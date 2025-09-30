@@ -1,0 +1,304 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #0a0a0f;
+  color: #e0e0e0;
+  font-family: 'Roboto Mono', monospace;
+}
+
+#simulation-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- World View --- */
+#world-view {
+  flex-grow: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: width 0.3s ease-in-out;
+}
+
+#world-info {
+    background: #111118;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    text-align: center;
+}
+
+#world-grid {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 10px;
+    background-color: #111118;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.world-agent {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    border: 2px solid;
+    transition: all 0.2s ease;
+}
+
+.world-agent:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--agent-color, #fff);
+}
+
+.world-agent.selected {
+    box-shadow: 0 0 15px 5px var(--agent-color, #fff);
+    border-width: 3px;
+}
+
+/* --- Agent Inspector --- */
+#agent-inspector {
+  width: 50vw;
+  max-width: 700px;
+  height: 100vh;
+  background-color: #111118;
+  border-left: 2px solid #333;
+  flex-shrink: 0;
+  transition: width 0.3s ease-in-out, max-width 0.3s ease-in-out;
+  position: relative;
+  display: flex;
+}
+
+#agent-inspector.collapsed {
+  width: 0;
+  max-width: 0;
+  border-left: none;
+}
+
+#inspector-toggle-btn {
+  position: absolute;
+  left: -25px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px;
+  height: 50px;
+  background: #333;
+  color: #fff;
+  border: 1px solid #555;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  cursor: pointer;
+  font-size: 1.2em;
+  padding: 0;
+}
+#agent-inspector.collapsed #inspector-toggle-btn {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+
+#inspector-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  padding: 15px;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+#agent-inspector.collapsed #inspector-content {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#inspector-content h2, #inspector-content h3 {
+  text-align: center;
+  margin: 0 0 10px 0;
+  color: #00BFFF;
+}
+#inspector-content h3 {
+    font-size: 1em;
+    color: #ccc;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+}
+
+.inspector-section {
+  margin-bottom: 20px;
+}
+#agent-stats {
+    display: flex;
+    justify-content: space-around;
+    background: #0a0a0a;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+/* 3D Scene */
+.scene-container {
+  perspective: 800px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+@keyframes constant-rotation {
+  from { transform: rotateX(-20deg) rotateY(0deg); }
+  to { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+.scene {
+  width: 150px;
+  height: 150px;
+  transform-style: preserve-3d;
+  animation: constant-rotation 20s linear infinite;
+  position: relative; /* Needed for absolute positioning of lines */
+}
+
+.plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+.plane canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.connection-line-3d {
+    position: absolute;
+    width: 2px;
+    transform-origin: top left;
+}
+
+.intersection-line-3d {
+    position: absolute;
+    width: 1px;
+    opacity: 0.7;
+    transform-origin: top left;
+}
+
+.permuted-line-3d {
+    position: absolute;
+    width: 2px;
+    transform-origin: top left;
+    background: repeating-linear-gradient(
+        to bottom,
+        #ffffff,
+        #ffffff 5px,
+        transparent 5px,
+        transparent 10px
+    );
+}
+
+
+/* 2D Planes */
+.plane-scroll-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 5px;
+  background-color: #0a0a0a;
+  border-radius: 4px;
+}
+.plane-scroll-container::-webkit-scrollbar { height: 8px; }
+.plane-scroll-container::-webkit-scrollbar-track { background: #1a1a22; }
+.plane-scroll-container::-webkit-scrollbar-thumb { background-color: #333; border-radius: 4px; }
+
+.plane-2d-container {
+  position: relative;
+  flex-shrink: 0;
+  width: 250px;
+  height: 250px;
+}
+
+.plane-2d-container canvas {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #555;
+  background-color: #FFFFFF;
+}
+
+.plane-label {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    font-size: 11px;
+    color: white;
+    background-color: rgba(0,0,0,0.7);
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+/* Data Outputs */
+.tab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.tab-button {
+  flex-grow: 1;
+  padding: 8px;
+  background: #222;
+  border: 1px solid #444;
+  color: #ccc;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-size: 0.9em;
+  min-width: 100px;
+}
+.tab-button:hover { background: #333; }
+.tab-button.active { background: #00BFFF; color: #0a0a0f; border-color: #00BFFF;}
+
+.tab-content {
+  display: none;
+  background: #0a0a0a;
+  padding: 10px;
+  border-radius: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 0.8em;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.tab-content.active { display: block; }
+.tab-content p { margin: 0 0 8px; }
+.tab-content strong { color: #00BFFF; }
+
+.data-output-box {
+  background: #0a0a0a;
+  padding: 10px;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 0.8em;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.data-output-box strong { color: #00BFFF; }

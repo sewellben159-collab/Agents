@@ -1,0 +1,5 @@
+{
+  "name": "Agent Interaction Dashboard",
+  "description": "A 4-quadrant visualization of agent interactions. Displays 2D and 3D models for 'WQ' and 'MQ' focused planes, and generates a unique interaction sequence log for each model.",
+  "requestFramePermissions": []
+}
